@@ -84,6 +84,7 @@
 .cm details { margin-top: var(--cds-gap-xl); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .cm details summary { cursor: pointer; color: var(--color-fg); font-size: var(--cds-font-size-body); }
 .cm details li { margin: 4px 0; line-height: 1.5; }
+.cm .steps { margin: 6px 0; padding-left: 20px; }
 .cm .tabs { position: sticky; top: 8px; z-index: 10; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; background: #fff; border: 1px solid #dde3ea; border-radius: 14px; box-shadow: 0 4px 16px rgba(15,35,65,.08); margin: 0 0 var(--cds-gap-lg); padding: 6px; }
 .cm .tabs::-webkit-scrollbar { display: none; }
 .cm .menu-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 42px; color: var(--navy); border-right: 1px solid #e3e8ee; margin-right: 4px; }
@@ -209,7 +210,7 @@
   <p class="eyebrow">KOSIS 국가통계 기반 · 국내 건설경기</p>
   <h1 id="title" class="sr-only">국내 건설시장 동향 대시보드</h1>
   <p class="lede" id="takeaway"><b data-draw="ref-label">—</b> 누계 건설수주(<span data-draw="sel-label">—</span>)는 <b data-draw="t-orders" data-source="snap" data-field="cur" data-where="metric=orders">—</b>조원으로 전년 동기 대비 <span class="pill" data-draw="t-orders-yoy" data-source="snap" data-field="yoy" data-where="metric=orders">—</span> 변했고, 실제 공사 실적인 건설기성은 <span class="pill" data-draw="t-output-yoy" data-source="snap" data-field="yoy" data-where="metric=output">—</span> 변했습니다.</p>
-  <ul class="meta-list"><li>KOSIS 월별 자료는 2026년 10월까지 반영</li><li>금액 단위 조원</li><li>공종·발주자는 개요와 공종별 화면에, 기간은 지역별·공사비·앞으로의 동향에도 적용됩니다</li></ul>
+  <ul class="meta-list"><li>DATA_TO</li><li>공종·발주자 선택은 개요와 공종별 화면에만 적용됩니다</li></ul>
 
   <div class="controls" id="controls">
     <div class="controls-title">조회 조건 <span>기준 연도 1월부터 고른 달까지의 누계를 전년 같은 기간과 비교합니다</span></div>
@@ -272,7 +273,7 @@
     </div>
   </div>
 
-  <p class="since">1990년대는 건설수주(1991년부터)와 건설기성(1999년부터)만 비교됩니다. KOSIS에 공사비지수·착공은 2000년, 건축허가는 2001년 자료부터 있어 그 전은 —로 나옵니다.</p>
+  <p class="since">KOSIS에 공사비지수·착공은 2000년, 건축허가는 2001년 자료부터 있어 그 전은 —로 나옵니다. 아직 발표되지 않은 달도 —로 나옵니다.</p>
 
   <h2 id="sec-trend">시기별 추이</h2>
   <p class="h2sub">계절 변동을 없애려고 최근 12개월 합계로 그렸습니다. 세로선이 선택한 기준 달입니다.</p>
@@ -283,15 +284,15 @@
     <div class="seg range" data-range="trend" role="group" aria-label="볼 기간"><button type="button" data-y="0" aria-pressed="true">전체 기간</button><button type="button" data-y="10" aria-pressed="false">최근 10년</button></div>
     <div class="chart" data-draw="trend" data-source="orders_monthly output_monthly" data-label="건설수주와 건설기성 12개월 누계 선 차트"></div>
     <p class="src">출처: 국가데이터처 「건설경기동향조사」 (KOSIS)</p>
-    <p class="since">건설기성은 1997년 7월분부터 공표된 통계라 그 전 자료가 없습니다. 옛 수주 금액은 당시 물가 그대로라 작아 보입니다.</p>
-    <p class="since">전체 수주에는 공공·민간 말고도 민자사업과 국내 외국기관 발주가 들어 있어, 공공과 민간을 더한 값보다 큽니다.</p>
+    <p class="since">건설기성은 1997년 7월 자료부터 있습니다. 옛 수주 금액은 당시 물가 그대로라 작아 보입니다.</p>
+    <p class="since">전체 수주에는 민자사업과 외국기관 발주도 들어 있어, 공공과 민간을 더한 값보다 큽니다.</p>
   </div>
 
   </section>
 
   <section class="panel" role="tabpanel" id="panel-work" aria-labelledby="tab-work" data-panel="work">
   <h2 id="sec-work">공종별 비교</h2>
-  <p class="h2sub">공종마다 1990년부터의 수주 흐름을 따로 그렸습니다. 보고 싶은 공종을 골라 보세요. 맨 위의 기준 달과 발주자 선택이 반영됩니다.</p>
+  <p class="h2sub">공종마다 1990년부터의 수주 흐름을 따로 그렸습니다. 보고 싶은 공종을 골라 보세요.</p>
   <div class="card" id="card-work" data-embeddable>
     <h3>공종별 건설수주 장기 흐름</h3>
     <p class="sub">최근 12개월 합계 · 숫자는 <span data-draw="work-ref">—</span> 기준과 전년 대비 증감률</p>
@@ -302,7 +303,7 @@
     </div>
     <div class="wk-bar"><span id="wk-count" role="status"></span><div class="seg range" data-range="work" role="group" aria-label="볼 기간"><button type="button" data-y="0" aria-pressed="true">전체 기간</button><button type="button" data-y="10" aria-pressed="false">최근 10년</button></div></div>
     <div class="wk-grid" data-draw="work" data-source="orders_monthly" data-label="고른 공종의 건설수주 12개월 합계 추이"></div>
-    <p class="note" id="wk-note">칸마다 세로 눈금이 다릅니다. 선의 높이가 아니라 모양을 비교하고, 금액은 칸 위의 숫자로 비교하세요.</p>
+    <p class="note" id="wk-note">칸마다 세로 눈금이 다르니, 금액은 칸 위의 숫자로 비교하세요.</p>
     <details class="co-parts"><summary><span data-draw="ref-label">—</span> 누계를 전년과 비교한 표 보기</summary>
       <div class="tw"><table class="co-cmp"><thead><tr><th>공종</th><th class="num">선택 기간</th><th class="num">전년 동기</th><th class="num">증감률</th></tr></thead><tbody data-draw="work-table" data-source="work_compare"></tbody></table></div>
     </details>
@@ -314,36 +315,36 @@
 
   <section class="panel" role="tabpanel" id="panel-region" aria-labelledby="tab-region" data-panel="region">
   <h2 id="sec-region">지역별 비교</h2>
-  <p class="h2sub">시도별로 선택 기간 누계를 전년 동기와 비교한 증감률을 지도에 색으로 나타냈습니다. 시군구는 맨 아래 건축허가 지도에서 볼 수 있습니다. 광주와 전남은 2026년 통합에 맞춰 합쳐서 봅니다.</p>
+  <p class="h2sub">선택한 기간의 누계를 전년 같은 기간과 비교했습니다. 시군구는 맨 아래 건축허가 지도에서 볼 수 있습니다. 광주와 전남은 2026년 통합에 맞춰 합쳤습니다.</p>
   <div class="grid2">
     <div class="card" id="card-region-orders" data-embeddable>
       <h3>시도별 건설수주 증감률</h3>
-      <p class="sub">%, 전체 공종·발주자 기준 · 2001년 1월 이후 기준 달에서 계산됩니다</p>
+      <p class="sub">%, 전체 공종·발주자 기준</p>
       <div class="map-key" aria-hidden="true"></div>
       <div class="chart map" data-draw="region-orders" data-source="region_compare" data-label="시도별 건설수주 전년 동기 대비 증감률 지도"></div>
       <details class="co-parts map-rank"><summary>증감률 순위를 막대로 보기</summary>
         <div class="chart" data-draw="region-orders-rank" data-source="region_compare" data-label="시도별 건설수주 전년 동기 대비 증감률 순위 막대"></div>
       </details>
-      <p class="src">출처: 국가데이터처 「건설경기동향조사」 공사지역별 건설수주액 (KOSIS) · 지도 경계: 통계청·행정안전부 행정구역 경계(2026년 2월, <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> 정리)</p>
-      <p class="since">시도별 수주는 2013년에 새로 공표된 항목이고 2000년분까지만 제공되어, 1990년대 자료가 없습니다.</p>
+      <p class="src">출처: 국가데이터처 「건설경기동향조사」 공사지역별 건설수주액 (KOSIS)</p>
+      <p class="since">시도별 수주는 2000년 자료부터 있어 2001년부터 비교됩니다.</p>
     </div>
     <div class="card" id="card-region-start" data-embeddable>
       <h3>시도별 건축착공 면적 증감률</h3>
-      <p class="sub">%, 연면적 기준 · 2012년 1월 이후 기준 달에서 계산됩니다</p>
+      <p class="sub">%, 연면적 기준</p>
       <div class="map-key" aria-hidden="true"></div>
       <div class="chart map" data-draw="region-start" data-source="region_compare" data-label="시도별 건축착공 면적 전년 동기 대비 증감률 지도"></div>
       <details class="co-parts map-rank"><summary>증감률 순위를 막대로 보기</summary>
         <div class="chart" data-draw="region-start-rank" data-source="region_compare" data-label="시도별 건축착공 면적 전년 동기 대비 증감률 순위 막대"></div>
       </details>
-      <p class="src">출처: 국가데이터처·국토교통부 「건축허가·착공·준공통계」 (KOSIS) · 지도 경계: 통계청·행정안전부 행정구역 경계(2026년 2월, <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">admdongkor</a> 정리)</p>
-      <p class="since">KOSIS의 시도별 착공은 2011년부터 있고, 그 전은 전국 합계만 제공됩니다.</p>
+      <p class="src">출처: 국가데이터처·국토교통부 「건축허가·착공·준공통계」 (KOSIS)</p>
+      <p class="since">시도별 착공은 2011년 자료부터 있어 2012년부터 비교됩니다.</p>
     </div>
   </div>
   <div class="card" id="card-drill" data-embeddable>
     <h3>건축허가 면적 증감률: 시도에서 시군구까지</h3>
     <p class="sub"><span id="dr-when">—</span> 연면적을 전년과 비교 · 지도에서 시도를 누르면 그 안의 시군구가 나옵니다</p>
     <div class="dr-ctl"><label>연도 <select id="dr-year"></select></label><label>시도 <select id="dr-region"></select></label></div>
-    <p class="note">위의 수주·착공 지도와는 지표와 기간이 달라 숫자도 다릅니다. 시군구까지 공표되는 건축허가를 1년 단위로 따로 보여 줍니다.</p>
+    <p class="note">시군구까지 나오는 통계는 1년 단위 건축허가뿐이라, 위의 수주·착공 지도와는 숫자가 다릅니다.</p>
     <div class="map-key" aria-hidden="true"></div>
     <div class="dr-grid"><section><h4>전국 시도</h4><div class="chart map" id="dr-nation" data-draw="drill-nation" data-label="시도별 건축허가 면적 전년 대비 증감률 지도"></div></section>
       <section id="dr-side"><h4 id="dr-title">시군구</h4><div id="dr-body" data-draw="drill"></div></section></div>
@@ -407,7 +408,7 @@
       <div class="tw"><table class="co-cmp"><thead id="co-part-h"></thead><tbody id="co-part-b"></tbody></table></div>
     </details>
     </div>
-    <p class="src"><span class="co-src"></span> 회사명은 최근 공시의 상호이며, 같은 면허의 예전 상호는 표의 이름 아래에 적었습니다. 합병·분할·면허 양도가 있던 해에는 값이 크게 바뀔 수 있습니다.</p>
+    <p class="src"><span class="co-src"></span> 회사명은 최근 공시의 상호이며, 같은 면허의 예전 상호는 표의 이름 아래에 적었습니다. 합병·분할이 있던 해에는 값이 크게 바뀔 수 있습니다.</p>
   </div>
 
   <div id="co-rest">
@@ -440,24 +441,24 @@
   <h2 id="sec-cost">공사비</h2>
   <div class="card" id="card-cost" data-embeddable>
     <h3>건설공사비지수 (2020 = 100)</h3>
-    <p class="sub">위는 공사비가 얼마나 올랐는지, 아래는 어느 공사가 더 올랐는지 봅니다 · 세로선이 선택한 기준 달</p>
+    <p class="sub">위는 공사비가 얼마나 올랐는지, 아래는 어느 공사가 더 올랐는지 봅니다</p>
     <div class="seg range" data-range="cost" role="group" aria-label="볼 기간"><button type="button" data-y="0" aria-pressed="true">전체 기간</button><button type="button" data-y="10" aria-pressed="false">최근 10년</button></div>
     <h4>건설 전체 공사비지수</h4>
     <p class="sub" data-draw="cost-now">—</p>
     <div class="chart" data-draw="cost" data-source="cost_index_monthly" data-label="건설 전체 공사비지수 월별 선 차트"></div>
     <h4>건설 전체와의 차이</h4>
-    <p class="sub">0% = 건설 전체 지수 · 선이 올라가면 전체보다 빨리, 내려가면 전체보다 천천히 오른 것입니다. 모두 2020년을 100으로 맞춘 지수라서, 위에 있다고 공사비 금액이 더 비싸다는 뜻은 아닙니다.</p>
+    <p class="sub">선이 올라가면 건설 전체보다 빨리, 내려가면 천천히 오른 것입니다. 위에 있다고 공사비가 더 비싸다는 뜻은 아닙니다.</p>
     <div class="legend"><span><i class="sw line" data-c="0"></i>토목</span><span><i class="sw line" data-c="2"></i>비주거용 건물</span><span><i class="sw line" data-c="1"></i>주거용 건물</span></div>
     <div class="chart" data-draw="cost-gap" data-source="cost_index_monthly" data-label="토목·비주거용·주거용 공사비지수가 건설 전체 지수와 몇 % 차이 나는지 보여 주는 월별 선 차트"></div>
     <p class="src">출처: 한국건설기술연구원 「건설공사비지수」 (KOSIS)</p>
-    <p class="since">2004년부터 발행된 지수이고 2000년분까지만 제공되어, 1990년대 자료가 없습니다.</p>
+    <p class="since">2004년부터 발행된 지수로, 2000년 자료부터 있습니다.</p>
   </div>
 
   </section>
 
   <section class="panel" role="tabpanel" id="panel-outlook" aria-labelledby="tab-outlook" data-panel="outlook">
   <h2 id="sec-outlook">앞으로의 동향</h2>
-  <p class="h2sub">수주·허가·착공은 실제 공사보다 먼저 움직이는 선행지표입니다. 선행지표의 최근 흐름, 연구기관 전망, 국내 논문의 예측식으로 앞으로의 공사량을 가늠합니다.</p>
+  <p class="h2sub">공사보다 먼저 움직이는 선행지표, 연구기관 전망, 국내 논문의 예측식으로 앞으로의 공사량을 가늠합니다.</p>
   <div class="grid2">
     <div class="card" id="card-signals" data-embeddable>
       <h3>선행지표 신호 (기준 달까지 최근 3개월, 전년 동기 대비)</h3>
@@ -496,13 +497,26 @@
       </table>
     </div>
     <p class="sub">증감률은 전년 대비 % · * 표는 실적이 나온 달까지는 실제 값, 나머지 달은 추정값을 더한 것입니다</p>
-    <p class="note"><b>과거에 맞혀 본 결과:</b> TEST_TEXT 확정된 전망이 아니라 방향을 가늠하는 참고값입니다. 위 표의 연구기관은 대부분 건설투자와 수주를 전망해 기성과 대상이 다르고, 이 식에는 새 정책이나 예정된 대형 사업이 들어 있지 않아 방향이 다를 수 있습니다.</p>
+    <p class="note"><b>과거에 맞혀 본 결과:</b> TEST_TEXT 확정된 전망이 아니라 참고값입니다. 연구기관은 기성이 아니라 건설투자와 수주를 전망하고, 이 식에는 새 정책이나 예정된 대형 사업이 들어 있지 않아 결과가 다를 수 있습니다.</p>
     <details class="co-parts how"><summary>어떻게 계산했나요?</summary>
-      <p class="note">민경삼·서만영 「건설수주를 이용한 건설투자 예측」의 예측모형Ⅰ을 논문 계수 그대로 썼습니다. ① 공사종류별 수주액에 달마다 공사가 진행되는 비율(표준공정률)을 곱해 앞으로 할 공사 금액을 구하고, ② 여기에 6개월 전 회사채 금리와 12개월 전 기성 등을 더해 기성을 추정합니다. 건축과 토목을 따로 계산해 합쳤습니다. 논문은 건축에 모형Ⅱ가 더 잘 맞는다고 했지만, 모형Ⅱ는 일감이 늘면 기성이 줄어드는 식이라 모형Ⅰ을 골랐습니다.</p>
-      <p class="note">논문에 없어 따로 정한 것: 공사기간은 논문에 쓰인 공사 557건의 기간 분포를 썼고, 앞으로의 수주는 1년 전 같은 달과, 금리와 물가는 최근 값(금리는 BOND_TO)과 같다고 두었습니다. 상수항이 실려 있지 않아 로그 값의 전년 대비 차이로 계산했습니다. 철도 공사는 논문에 인쇄된 계수의 합이 맞지 않아 뺐습니다. 논문은 2000년까지의 자료로 6개월 뒤를 예측한 연구라, 최근 자료로 1년 넘게 추정한 이 값은 불확실성이 더 큽니다.</p>
+      <ol class="steps">
+        <li>공사종류별 수주액에 달마다 공사가 진행되는 비율(표준공정률)을 곱해, 앞으로 할 공사 금액을 구합니다.</li>
+        <li>이 금액에 6개월 전 회사채 금리, 12개월 전 기성 등을 함께 넣어 기성을 추정합니다.</li>
+        <li>건축과 토목을 따로 계산해 합칩니다.</li>
+      </ol>
+      <p class="sub">민경삼·서만영 논문의 예측모형Ⅰ이며, 계수는 논문에 실린 값 그대로입니다. 논문은 건축에 모형Ⅱ가 더 잘 맞는다고 했지만, 모형Ⅱ는 일감이 늘면 기성이 줄어드는 식이라 모형Ⅰ을 골랐습니다.</p>
+      <p class="sub"><b>논문에 없어 따로 정한 것</b></p>
+      <ul class="steps">
+        <li>공사기간: 논문에 쓰인 공사 557건의 기간 분포</li>
+        <li>앞으로의 수주: 1년 전 같은 달과 같음</li>
+        <li>앞으로의 금리와 물가: 최근 값과 같음 (금리는 BOND_TO)</li>
+        <li>계산 형태: 상수항이 실려 있지 않아 로그 값의 전년 대비 차이로 계산</li>
+        <li>철도 공사: 인쇄된 계수의 합이 맞지 않아 제외</li>
+      </ul>
+      <p class="sub">논문은 2000년까지의 자료로 6개월 뒤를 예측했습니다. 이 화면은 1년 넘게 추정하므로 불확실성이 더 큽니다.</p>
     </details>
     <p class="src">출처: 민경삼·서만영(통계청), <a href="https://mods.go.kr/boardDownload.es?bid=11912&amp;list_no=381920&amp;seq=1" target="_blank" rel="noopener">「건설수주를 이용한 건설투자 예측」</a> 식 1, 표 1–3 · 국가데이터처 「건설경기동향조사」 (KOSIS) · 한국은행 회사채(3년, AA-) 금리 (ECOS)</p>
-    <p class="since">건설기성이 1997년 7월부터 있어 증감률은 1999년부터 나옵니다.</p>
+    <p class="since">건설기성은 1997년 7월 자료부터 있어 증감률은 1999년부터 나옵니다.</p>
   </div>
 
   </section>
@@ -534,15 +548,14 @@
   <details id="notes">
     <summary>용어와 자료 주의사항</summary>
     <ul>
-      <li><b>건설수주</b>: 건설업체가 발주자와 맺은 공사 계약 금액. 앞으로의 공사량을 미리 보여주는 선행지표입니다.</li>
-      <li><b>건설기성</b>: 실제로 시공된 공사 실적. 지금 현장의 활동량을 보여줍니다. 기성 자료는 건축·토목 구분만 있어, 세부 공종을 고르면 그 공종이 속한 건축 또는 토목 전체로 비교합니다. 발주자 선택은 기성에 반영되지 않습니다.</li>
+      <li><b>건설수주</b>: 건설업체가 발주자와 맺은 공사 계약 금액. 앞으로의 공사량을 미리 보여줍니다.</li>
+      <li><b>건설기성</b>: 실제로 시공된 공사 금액. 건축·토목 구분만 있어, 세부 공종을 고르면 건축 또는 토목 전체로 비교합니다. 발주자 선택은 반영되지 않습니다.</li>
       <li><b>건설공사비지수</b>: 공사에 드는 재료·노무·장비 비용의 변화를 2020년 = 100으로 나타낸 지수입니다.</li>
-      <li><b>시공능력평가액</b>: 국토교통부가 공사 실적, 경영 상태, 기술 능력, 신인도를 합쳐 매년 7월 말 공시하는 회사별 평가액입니다. 회사가 1건의 공사를 맡을 수 있는 능력을 금액으로 나타낸 것이며 매출이 아닙니다.</li>
-      <li><b>회사별 자료의 범위</b>: 종합건설사는 종합건설업 5개 업종(2007년부터), 전문건설업체는 전문건설업 12개 업종(새 업종으로 처음 공시된 2021년부터)입니다. 기계설비·가스, 전기, 정보통신, 소방 공사업은 다른 기관이 공시해 들어 있지 않습니다. 전문건설업 순위는 공시에 없어 업종 안에서 평가액 순으로 매겼습니다. 공사실적은 공시 전년도 1년의 금액이고, 규모 구간은 이 사이트가 정한 기준입니다. 한 회사가 업종마다 따로 평가받으므로 업종 간 평가액을 더하면 안 됩니다.</li>
-      <li><b>성장 지수</b>: 회사마다 공시에 처음 나온 해(종합은 가장 이르면 2007년, 전문은 2021년)의 평가액을 100으로 놓고 본 값입니다.</li>
-      <li>이 대시보드의 수주는 국가데이터처 「건설경기동향조사」 기준이라, 대한건설협회 「건설수주동향조사」(첫 버전에서 사용)보다 금액이 작습니다. 조사 대상 업체가 다르기 때문입니다.</li>
-      <li>2026년 월별 자료 일부는 잠정치로, 확정치 발표 때 바뀔 수 있습니다. 2026년 11월 이후를 고르면 가장 최근 달(10월)로 계산합니다.</li>
-      <li>원자료는 KOSIS OpenAPI로 2026년 12월 18일에 받은 파일입니다. 새 달 자료는 파일을 다시 받아 올려야 반영됩니다.</li>
+      <li><b>시공능력평가액</b>: 국토교통부가 공사 실적, 경영 상태, 기술 능력, 신인도를 합쳐 매년 7월 말 공시하는 회사별 평가액입니다. 매출이 아니라 공사 1건을 맡을 수 있는 능력을 금액으로 나타낸 것입니다.</li>
+      <li><b>회사별 자료의 범위</b>: 종합건설업 5개 업종과 전문건설업 12개 업종입니다. 기계설비·가스, 전기, 정보통신, 소방 공사업은 다른 기관이 공시해 들어 있지 않습니다. 전문건설업 순위는 공시에 없어 평가액 순으로 매겼고, 규모 구간은 이 사이트가 정했습니다. 공사실적은 공시 전년도 1년의 금액입니다. 업종마다 따로 평가하므로 업종 간 평가액을 더하면 안 됩니다.</li>
+      <li><b>성장 지수</b>: 회사마다 공시에 처음 나온 해의 평가액을 100으로 놓고 본 값입니다.</li>
+      <li>수주는 국가데이터처 「건설경기동향조사」 기준입니다. 뉴스에 자주 나오는 대한건설협회 수주 통계와는 조사 대상 업체가 달라 금액이 다릅니다.</li>
+      <li>자료는 매달 KOSIS에서 자동으로 새로 받습니다. 최근 몇 달은 잠정치라 나중에 바뀔 수 있습니다.</li>
     </ul>
   </details>
 </div>
@@ -1081,7 +1094,7 @@
     $d('dr-title').textContent = dRegion + ' 시군구'; $d('dr-since').hidden = !M;
     if (!M) return say(dRegion + '은 시군구가 없는 단일 시라 더 나눠 볼 수 없습니다.');
     const D = drillData(dRegion);
-    $d('dr-since').textContent = '시군구 자료는 1년에 한 번 나와 ' + d3.max(Object.keys(D.years), Number) + '년이 가장 최근입니다. 시도 집계와 견줘 볼 수 있는 2011년분부터 씁니다. 작은 시군구는 큰 건물 하나로도 증감률이 크게 바뀝니다.';
+    $d('dr-since').textContent = '시군구 자료는 1년에 한 번 나와 ' + d3.max(Object.keys(D.years), Number) + '년이 가장 최근입니다. 작은 시군구는 큰 건물 하나로도 증감률이 크게 바뀝니다.';
     const last = d3.max(dash.data('sigungu_permits').data, (q) => +q.year);
     if (dYear > last) return say(dYear + '년 시군구 자료는 아직 나오지 않았습니다. 지금은 ' + last + '년이 가장 최근이고, 새 자료가 KOSIS에 올라오면 자동으로 추가됩니다.');
     if (!D.usable.includes(dYear)) return say(dRegion + '의 ' + dYear + '년 시군구 증감률은 보여 드릴 수 없습니다. ' + dYear + '년이나 ' + (dYear - 1) + '년의 시군구 자료가 없거나, 합계가 국토교통부 집계와 2배 넘게 다릅니다. 볼 수 있는 해: ' + D.usable.join(', '));
@@ -1192,11 +1205,11 @@
     gen: { name: '종합건설사', src: 'companies.js', suffix: '공사업', field: ['토목건축', '토목', '건축', '산업·환경설비', '조경'], min: 1e4, minT: '100억원', hint: '회사 이름 입력 (예: 호반건설, GS건설)',
       size: [['1조원 이상', 1e6], ['3천억–1조원', 3e5], ['1천억–3천억원', 1e5], ['300억–1천억원', 3e4], ['100억–300억원', 1e4], ['100억원 미만', -Infinity]],
       intro: '대한건설협회(국토교통부 위탁)가 매년 7월 말 공시하는 종합건설사 전체의 시공능력평가 자료입니다.', cite: '출처: 대한건설협회 「종합건설사업자 시공능력평가액 공시」.',
-      since: '시공능력 순위는 1997년에 처음 공시됐고, 협회 누리집에는 2007년 공시부터 올라와 있어 그 전 값은 넣지 못했습니다.' },
+      since: '협회 누리집에 2007년 공시부터 올라와 있어 그 전 값은 없습니다.' },
     spec: { name: '전문건설업체', src: 'specialty.js', suffix: ' 업종', min: 1e3, minT: '10억원', hint: '회사 이름 입력 (예: 삼호개발)',
       size: [['500억원 이상', 5e4], ['100억–500억원', 1e4], ['50억–100억원', 5e3], ['20억–50억원', 2e3], ['10억–20억원', 1e3], ['10억원 미만', -Infinity]],
       intro: '대한전문건설협회(국토교통부 위탁)가 매년 7월 말 공시하는 전문건설업체 전체의 시공능력평가 자료입니다. 종합건설사와는 평가하는 업종이 달라 따로 비교합니다.', cite: '출처: 대한전문건설협회 「전문건설업 시공능력평가 공시」.',
-      since: '전문건설업은 28개 업종이 14개로 통합되어 2022년부터 시행됐고, 협회는 2021년 공시부터 새 업종으로 평가액을 냈습니다. 그 전은 업종 구분이 달라 넣지 않았습니다. 14개 중 기계설비·가스 관련 2개는 다른 협회가 공시합니다.' }
+      since: '28개 업종이 14개로 통합되면서 2021년 공시부터 새 업종으로 나옵니다. 그 전은 업종 구분이 달라 넣지 않았습니다.' }
   };
   let kind = 'gen', K = KIND.gen, FIELD = K.field, SIZE = K.size;
   const MAX = 5, PER = 20;

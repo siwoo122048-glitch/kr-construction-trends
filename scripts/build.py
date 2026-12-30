@@ -14,17 +14,6 @@ DATA = os.path.join(ROOT, "data")
 SITE = os.path.join(ROOT, "site")
 
 
-def add_months(ym, k):
-    y, m = int(ym[:4]), int(ym[5:]) + k
-    while m > 12:
-        m -= 12
-        y += 1
-    while m < 1:
-        m += 12
-        y -= 1
-    return f"{y}-{m:02d}"
-
-
 def ko(ym):
     return f"{int(ym[:4])}년 {int(ym[5:])}월"
 
@@ -79,18 +68,21 @@ def main():
     orders = list(csv.DictReader(open(os.path.join(DATA, "orders_monthly.csv"), encoding="utf-8")))
     latest = max(r["month"] for r in orders)
     ly, lm = int(latest[:4]), int(latest[5:])
-    n1 = add_months(latest, 1)
+    # 건축허가·착공과 공사비지수는 수주·기성보다 늦게 나온다. 처음 화면은 모든 지표가 나온 달로 연다
+    last = lambda name: max(r["month"] for r in csv.DictReader(open(os.path.join(DATA, name), encoding="utf-8")))
+    late = {"건축허가·착공": last("permit_start_monthly.csv"), "공사비지수": last("cost_index_monthly.csv")}
+    first = min(latest, *late.values())
+    fy, fm = int(first[:4]), int(first[5:])
     # KOSIS 자료를 마지막으로 받은 날 (fetch_kosis.py 가 기록)
     today = datetime.date.fromisoformat(open(os.path.join(DATA, "fetched.txt"), encoding="utf-8").read().strip())
 
     s = open(os.path.join(ROOT, "src", "page.html"), encoding="utf-8").read()
-    s = sub(s, "KOSIS 월별 자료는 2026년 10월까지 반영", f"KOSIS 월별 자료는 {ko(latest)}까지 반영")
+    behind = [f"{k}는 {int(v[5:])}월" for k, v in late.items() if v < latest]
+    if len({v for v in late.values()}) == 1 and behind:
+        behind = [f"건축허가·착공·공사비지수는 {int(first[5:])}월"]
+    s = sub(s, "DATA_TO", f"수주·기성은 {ko(latest)}, {', '.join(behind)}까지 반영" if behind else f"KOSIS 월별 자료는 {ko(latest)}까지 반영")
     years = "".join(f"<option>{y}</option>" for y in range(ly, int(min(r["month"] for r in orders)[:4]), -1))
     s = sub(s, "<option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option>", years)
-    s = sub(s, "2026년 월별 자료 일부는 잠정치로, 확정치 발표 때 바뀔 수 있습니다. 2026년 11월 이후를 고르면 가장 최근 달(10월)로 계산합니다.",
-            f"최근 월별 자료 일부는 잠정치로, 확정치 발표 때 바뀔 수 있습니다. {ko(n1)} 이후를 고르면 가장 최근 달({ko(latest)})로 계산합니다.")
-    s = sub(s, "원자료는 KOSIS OpenAPI로 2026년 12월 18일에 받은 파일입니다. 새 달 자료는 파일을 다시 받아 올려야 반영됩니다.",
-            f"원자료는 KOSIS OpenAPI로 {today.year}년 {today.month}월 {today.day}일에 자동으로 받았습니다. 매달 자동으로 새로 받습니다.")
     fc = json.load(open(os.path.join(DATA, "forecast.json"), encoding="utf-8"))
     test = fc["test"]
     raw["forecast_years"] = {"csv": False, "text": json.dumps({"rows": fc["years"]}, ensure_ascii=False)}
@@ -101,9 +93,9 @@ def main():
     s = sub(s, "const DRILL = null;", "const DRILL = " + open(os.path.join(DATA, "sigungu_map.json"), encoding="utf-8").read().strip() + ";")
     s = sub(s, "const MAP = null;", "const MAP = " + open(os.path.join(DATA, "korea_map.json"), encoding="utf-8").read().strip() + ";")
     s = sub(s, "const LATEST = '2026-10';", f"const LATEST = '{latest}';")
-    s = sub(s, "let y = +(p.ref_year || 2026), m = +(p.ref_month || 10);", f"let y = +(p.ref_year || {ly}), m = +(p.ref_month || {lm});")
+    s = sub(s, "let y = +(p.ref_year || 2026), m = +(p.ref_month || 10);", f"let y = +(p.ref_year || {fy}), m = +(p.ref_month || {fm});")
     s = sub(s, "if (ref > LATEST) { ref = LATEST; y = 2026; m = 10; }", f"if (ref > LATEST) {{ ref = LATEST; y = {ly}; m = {lm}; }}")
-    s = sub(s, "const defaults = { ref_year: '2026', ref_month: '10',", f"const defaults = {{ ref_year: '{ly}', ref_month: '{lm}',")
+    s = sub(s, "const defaults = { ref_year: '2026', ref_month: '10',", f"const defaults = {{ ref_year: '{fy}', ref_month: '{fm}',")
 
     shim = """
 const RAW=__RAW__;
@@ -121,12 +113,12 @@ Object.keys(draws).forEach(run);let t;window.addEventListener('resize',()=>{clea
 const PAGE=__PAGE__;
 """
     esc = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
-    shim = shim.replace("__RAW__", esc(raw)).replace("__PAGE__", esc(s)).replace("__LY__", str(ly)).replace("__LM__", str(lm))
+    shim = shim.replace("__RAW__", esc(raw)).replace("__PAGE__", esc(s)).replace("__LY__", str(fy)).replace("__LM__", str(fm))
     css = open(os.path.join(ROOT, "src", "theme.css"), encoding="utf-8").read()
     d3 = open(os.path.join(ROOT, "vendor", "d3.min.js"), encoding="utf-8").read()
     html = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>국내 건설시장 동향 대시보드</title><style>{css}</style><script>{d3}</script><script>{shim}</script></head>
-<body><div id="dash-root"></div><p class="foot">자료: KOSIS(국가데이터처·국토교통부·한국건설기술연구원), 한국은행, 대한건설협회·대한전문건설협회 시공능력평가 공시 · {ko(latest)} 자료까지 반영 · {today.isoformat()} 자동 갱신</p></body></html>"""
+<body><div id="dash-root"></div><p class="foot">자료: KOSIS(국가데이터처·국토교통부·한국건설기술연구원), 한국은행, 대한건설협회·대한전문건설협회 시공능력평가 공시 · {today.isoformat()} 자동 갱신</p></body></html>"""
     os.makedirs(SITE, exist_ok=True)
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(html)
     print("site/index.html 생성:", latest, f"{len(html) // 1024}KB")
