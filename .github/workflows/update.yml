@@ -71,8 +71,11 @@ jobs:
           pip install -q openpyxl xlrd pymupdf
           python scripts/fetch_companies.py || echo "::warning::종합건설사 공시 확인 실패"
           python scripts/fetch_specialty.py || echo "::warning::전문건설업체 공시 확인 실패"
-      - name: 수주→기성 시차 분석
-        run: python scripts/lead_lag.py data data/lead_lag.json data/lag_corr.csv
+      - name: 건설기성 전망
+        # 금리를 못 받으면 저장된 금리로 계산합니다.
+        run: |
+          python scripts/fetch_bond.py || echo "::warning::한국은행 회사채 금리를 받지 못해 저장된 자료를 씁니다."
+          python scripts/forecast.py
       - name: 대시보드 만들기
         run: python scripts/build.py
       - name: 바뀐 자료 저장

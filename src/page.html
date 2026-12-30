@@ -457,7 +457,7 @@
 
   <section class="panel" role="tabpanel" id="panel-outlook" aria-labelledby="tab-outlook" data-panel="outlook">
   <h2 id="sec-outlook">앞으로의 동향</h2>
-  <p class="h2sub">수주·허가·착공은 실제 공사보다 먼저 움직이는 선행지표입니다. 선행지표의 최근 흐름과 과거 시차 관계로 앞으로의 공사량을 가늠합니다.</p>
+  <p class="h2sub">수주·허가·착공은 실제 공사보다 먼저 움직이는 선행지표입니다. 선행지표의 최근 흐름, 연구기관 전망, 국내 논문의 예측식으로 앞으로의 공사량을 가늠합니다.</p>
   <div class="grid2">
     <div class="card" id="card-signals" data-embeddable>
       <h3>선행지표 신호 (기준 달까지 최근 3개월, 전년 동기 대비)</h3>
@@ -483,14 +483,26 @@
     </div>
   </div>
   <div class="card" id="card-outlook" data-embeddable style="margin-top: var(--cds-gap-md);">
-    <h3>수주가 기성으로 이어지는 시차와 기성 전망</h3>
-    <p class="outlook-text">2015년 이후 자료에서 수주 증감률은 약 <b data-draw="lag" data-source="best_lag" data-field="lag" data-row="0">—</b>개월 뒤의 기성 증감률과 가장 잘 맞았습니다(상관계수 <b data-draw="lag-corr" data-source="best_lag" data-field="corr" data-row="0">—</b>). 이 관계를 그대로 적용하면 연간 기성 증감률은 <span data-draw="proj-years" data-source="proj_years">—</span>로 추정됩니다(그해 1–12월 합계를 전년과 비교).</p>
-    <p class="sub">12개월 누계 기준 전년 동기 대비 % · 수주 선은 시차만큼 오른쪽으로 옮겨 그려, 두 선이 겹쳐 보이면 시차 관계가 맞는 것입니다</p>
-    <div class="legend"><span><i class="sw line" data-c="0"></i>건설기성 증감률 (실적)</span><span><i class="sw dashed" data-c="0"></i>건설기성 증감률 (추정)</span><span><i class="sw band" data-c="0"></i>추정 범위 (과거 오차의 95%)</span><span><i class="sw line" data-c="1"></i>건설수주 증감률 (시차만큼 이동)</span></div>
-    <div class="seg range" data-range="outlook" role="group" aria-label="볼 기간"><button type="button" data-y="0" aria-pressed="true">전체 기간</button><button type="button" data-y="10" aria-pressed="false">최근 10년</button></div>
-    <div class="chart" data-draw="outlook" data-source="lead_lag best_lag" data-label="수주와 기성 증감률 및 기성 전망 선 차트"></div>
-    <p class="since">건설기성이 1997년 7월부터 있어 증감률은 1999년부터 나옵니다. 추정은 2015년 이후 자료로 했고, 전체 기간으로 구하면 시차는 22개월, 상관계수는 0.55로 관계가 더 약합니다.</p>
-    <p class="note">추정은 수주 한 가지만 쓴 단순 회귀 결과로, 금리·정책·공사비 같은 다른 요인은 반영하지 않았습니다. 2020년 12월부터 매달 그때까지의 자료로만 다시 추정해 보니 실제와 평균 9.9%p 어긋났고, 증가·감소 방향을 맞힌 경우는 99%였습니다. 추정 범위는 이 오차로 정했습니다. 참고용으로만 쓰세요. 계산 코드는 출처 패널의 "수주→기성 시차 분석"에서 볼 수 있습니다.</p>
+    <h3>건설기성 전망</h3>
+    <p class="outlook-text">통계청 연구자들의 논문에 실린 예측식에 지금까지의 수주·금리·기성을 넣으면, 연간 기성 증감률은 <span data-draw="proj-years" data-source="forecast_years">—</span>로 추정됩니다.</p>
+    <p class="sub">최근 12개월 합계의 전년 동기 대비 % · 물가 변동을 뺀 금액 기준</p>
+    <div class="legend"><span><i class="sw line" data-c="0"></i>실적</span><span><i class="sw dashed" data-c="0"></i>추정</span><span><i class="sw band" data-c="0"></i>추정 범위 (과거 오차의 95%)</span></div>
+    <div class="seg range" data-range="outlook" role="group" aria-label="볼 기간"><button type="button" data-y="0" aria-pressed="false">전체 기간</button><button type="button" data-y="10" aria-pressed="true">최근 10년</button></div>
+    <div class="chart" data-draw="outlook" data-source="forecast" data-label="건설기성 증감률 실적과 전망 선 차트"></div>
+    <div class="tw">
+      <table data-source="forecast_years" data-row-key="year">
+        <thead><tr><th>연도</th><th class="num">전체</th><th class="num">건축</th><th class="num">토목</th><th class="num">전체의 범위</th><th class="num">조원</th></tr></thead>
+        <tbody data-draw="forecast-years"></tbody>
+      </table>
+    </div>
+    <p class="sub">증감률은 전년 대비 % · * 표는 실적이 나온 달까지는 실제 값, 나머지 달은 추정값을 더한 것입니다</p>
+    <p class="note"><b>과거에 맞혀 본 결과:</b> TEST_TEXT 확정된 전망이 아니라 방향을 가늠하는 참고값입니다. 위 표의 연구기관은 대부분 건설투자와 수주를 전망해 기성과 대상이 다르고, 이 식에는 새 정책이나 예정된 대형 사업이 들어 있지 않아 방향이 다를 수 있습니다.</p>
+    <details class="co-parts how"><summary>어떻게 계산했나요?</summary>
+      <p class="note">민경삼·서만영 「건설수주를 이용한 건설투자 예측」의 예측모형Ⅰ을 논문 계수 그대로 썼습니다. ① 공사종류별 수주액에 달마다 공사가 진행되는 비율(표준공정률)을 곱해 앞으로 할 공사 금액을 구하고, ② 여기에 6개월 전 회사채 금리와 12개월 전 기성 등을 더해 기성을 추정합니다. 건축과 토목을 따로 계산해 합쳤습니다. 논문은 건축에 모형Ⅱ가 더 잘 맞는다고 했지만, 모형Ⅱ는 일감이 늘면 기성이 줄어드는 식이라 모형Ⅰ을 골랐습니다.</p>
+      <p class="note">논문에 없어 따로 정한 것: 공사기간은 논문에 쓰인 공사 557건의 기간 분포를 썼고, 앞으로의 수주는 1년 전 같은 달과, 금리와 물가는 최근 값(금리는 BOND_TO)과 같다고 두었습니다. 상수항이 실려 있지 않아 로그 값의 전년 대비 차이로 계산했습니다. 철도 공사는 논문에 인쇄된 계수의 합이 맞지 않아 뺐습니다. 논문은 2000년까지의 자료로 6개월 뒤를 예측한 연구라, 최근 자료로 1년 넘게 추정한 이 값은 불확실성이 더 큽니다.</p>
+    </details>
+    <p class="src">출처: 민경삼·서만영(통계청), <a href="https://mods.go.kr/boardDownload.es?bid=11912&amp;list_no=381920&amp;seq=1" target="_blank" rel="noopener">「건설수주를 이용한 건설투자 예측」</a> 식 1, 표 1–3 · 국가데이터처 「건설경기동향조사」 (KOSIS) · 한국은행 회사채(3년, AA-) 금리 (ECOS)</p>
+    <p class="since">건설기성이 1997년 7월부터 있어 증감률은 1999년부터 나옵니다.</p>
   </div>
 
   </section>
@@ -675,20 +687,6 @@
     }
   });
 
-  dash.calc('best_lag', {
-    title: '수주→기성 최적 시차',
-    description: '수주 증감률과 기성 증감률의 상관이 가장 높은 시차(개월)',
-    inputs: ['lag_corr'],
-    fn: (lag_corr) => { const b = d3.greatest(lag_corr, (r) => +r.corr); return b ? [{ lag: +b.lag, corr: +b.corr }] : []; }
-  });
-
-  dash.calc('proj_years', {
-    title: '기성 연간 증감률 추정',
-    description: '시차 회귀로 추정한 12월의 12개월 누계 증감률(%). 1–12월 합계를 전년과 비교한 연간 증감률과 같다',
-    inputs: ['lead_lag'],
-    fn: (lead_lag) => lead_lag.filter((r) => r.kind === 'projection' && r.month.endsWith('-12')).slice(-2).map((r) => ({ year: +r.month.slice(0, 4), yoy: Math.round(+r.output_yoy * 10) / 10 }))
-  });
-
   // ---------- text drawings ----------
   dash.draw('ref-label', (el) => { const p = P(); el.textContent = p.y + '년 ' + (p.m === 1 ? '1월' : '1–' + p.m + '월'); });
   dash.draw('sel-label', (el) => { const p = P(); el.textContent = (p.work === '0' ? '전체 공종' : WORK[p.work]) + ', ' + (p.owner === '전체' ? '전체 발주자' : p.owner + ' 발주'); });
@@ -720,14 +718,20 @@
     if (card) { card.classList.toggle('good', el.classList.contains('up')); card.classList.toggle('bad', el.classList.contains('down')); }
   });
   function calcRow(src, i, field) { const d = dash.data(src); return d.status === 'ok' && d.data && d.data[i] ? d.data[i][field] : null; }
-  dash.draw('lag', (el) => { const v = calcRow('best_lag', 0, 'lag'); el.textContent = v == null ? '—' : v; });
-  dash.draw('lag-corr', (el) => { const v = calcRow('best_lag', 0, 'corr'); el.textContent = v == null ? '—' : d3.format('.2f')(v); });
   dash.draw('proj-years', (el) => {
-    const ys = dash.data('proj_years').data || [];
-    el.replaceChildren(...ys.flatMap((r, i) => { const v = document.createElement('span'); v.className = 'pill'; v.textContent = pctTxt(r.yoy); tone(v, r.yoy); return [(i ? ', ' : '') + r.year + '년 ', v]; }));
+    const ys = dash.data('forecast_years').data || [];
+    el.replaceChildren(...ys.flatMap((r, i) => { const v = document.createElement('span'); v.className = 'pill'; v.textContent = pctTxt(+r.total); tone(v, +r.total); return [(i ? ', ' : '') + r.year + '년 ', v]; }));
   });
 
   // ---------- tables ----------
+  dash.draw('forecast-years', (tb) => {
+    tb.replaceChildren(...(dash.data('forecast_years').data || []).map((r) => {
+      const tr = document.createElement('tr');
+      [r.year + (r.actual_to ? '*' : ''), sg(r.total) + '%', sg(r.building) + '%', sg(r.civil) + '%', sg(r.low) + '~' + sg(r.high), f1(r.won)]
+        .forEach((t, i) => { const td = document.createElement('td'); td.textContent = t; if (i) { td.className = 'num'; td.style.whiteSpace = 'nowrap'; } tr.append(td); });
+      return tr;
+    }));
+  });
   dash.draw('signals', (tb) => {
     const d = dash.data('signals');
     tb.replaceChildren();
@@ -890,7 +894,7 @@
   }
 
   // ---------- 볼 기간 (전체 / 최근 10년) ----------
-  const span = {};
+  const span = { outlook: 10 };
   document.querySelectorAll('.cm .range').forEach((g) => g.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     span[g.dataset.range] = +b.dataset.y;
@@ -1135,20 +1139,16 @@
   });
 
   dash.draw('outlook', (el) => {
-    if (waitOrFail(el, ['lead_lag', 'best_lag'])) return;
-    const rs = dash.data('lead_lag').data;
-    const lag = (dash.data('best_lag').data || [])[0];
-    const k = lag ? lag.lag : 0;
+    if (waitOrFail(el, ['forecast'])) return;
+    const rs = dash.data('forecast').data;
     const act = rs.filter((r) => r.kind === 'actual' && r.output_yoy != null).map((r) => ({ x: ym(r.month), y: +r.output_yoy }));
     const lastAct = act[act.length - 1];
     const projRows = rs.filter((r) => r.kind === 'projection');
     const proj = (lastAct ? [lastAct] : []).concat(projRows.map((r) => ({ x: ym(r.month), y: +r.output_yoy })));
     const band = projRows.map((r) => ({ x: ym(r.month), lo: +r.low, hi: +r.high }));
-    const ord = rs.filter((r) => r.kind === 'actual' && r.orders_yoy != null).map((r) => ({ x: ym(shift(r.month, k)), y: +r.orders_yoy }));
     tsLines(el, [
       { name: '기성 (실적)', color: col(0), pts: cut('outlook', act) },
-      { name: '기성 (추정)', color: col(0), dashed: true, pts: proj },
-      { name: '수주 (' + k + '개월 이동)', color: col(1), pts: cut('outlook', ord, lastAct && lastAct.x) }
+      { name: '기성 (추정)', color: col(0), dashed: true, pts: proj }
     ], { band, bandColor: col(0), unit: '%', zeroLine: true, yFmt: (v) => v + '%', tipFmt: sg });
   });
 

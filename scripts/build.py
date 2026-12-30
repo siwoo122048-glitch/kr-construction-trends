@@ -72,7 +72,7 @@ def main():
                     ["철근·콘크리트", "지반조성·포장", "실내건축", "금속·창호·지붕", "도장·습식·방수·석공", "조경식재·시설물",
                      "상·하수도", "구조물해체·비계", "철강구조물", "수중·준설", "승강기·삭도", "철도·궤도"], "SPECIALTY")
     raw = {}
-    for f in glob.glob(os.path.join(DATA, "*.csv")) + glob.glob(os.path.join(DATA, "manual", "*.csv")) + [os.path.join(DATA, "lead_lag.json")]:
+    for f in glob.glob(os.path.join(DATA, "*.csv")) + glob.glob(os.path.join(DATA, "manual", "*.csv")) + [os.path.join(DATA, "forecast.json")]:
         name, ext = os.path.splitext(os.path.basename(f))
         raw[name] = {"csv": ext == ".csv", "text": open(f, encoding="utf-8").read()}
 
@@ -91,18 +91,19 @@ def main():
             f"최근 월별 자료 일부는 잠정치로, 확정치 발표 때 바뀔 수 있습니다. {ko(n1)} 이후를 고르면 가장 최근 달({ko(latest)})로 계산합니다.")
     s = sub(s, "원자료는 KOSIS OpenAPI로 2026년 12월 18일에 받은 파일입니다. 새 달 자료는 파일을 다시 받아 올려야 반영됩니다.",
             f"원자료는 KOSIS OpenAPI로 {today.year}년 {today.month}월 {today.day}일에 자동으로 받았습니다. 매달 자동으로 새로 받습니다.")
-    lead = json.load(open(os.path.join(DATA, "lead_lag.json"), encoding="utf-8"))
-    full, test = lead["full"], lead["test"]
-    s = sub(s, "2020년 12월부터 매달 그때까지의 자료로만 다시 추정해 보니 실제와 평균 9.9%p 어긋났고, 증가·감소 방향을 맞힌 경우는 99%",
-            f"{ko(test['from'])}부터 매달 그때까지의 자료로만 다시 추정해 보니 실제와 평균 {test['mae']}%p 어긋났고, 증가·감소 방향을 맞힌 경우는 {test['direction']}%")
-    s = sub(s, "시차는 22개월, 상관계수는 0.55", f"시차는 {full['lag']}개월, 상관계수는 {full['corr']:.2f}")
+    fc = json.load(open(os.path.join(DATA, "forecast.json"), encoding="utf-8"))
+    test = fc["test"]
+    raw["forecast_years"] = {"csv": False, "text": json.dumps({"rows": fc["years"]}, ensure_ascii=False)}
+    worse = test["mape"] > test["naive"]
+    s = sub(s, "TEST_TEXT", f"{ko(test['from'])}부터 매달 그때까지의 자료로만 1년 뒤를 추정해 보니 실제와 평균 {test['mape']}% 어긋났습니다. "
+            f"작년 값을 그대로 쓸 때의 {test['naive']}%보다 오차가 {'큽니다' if worse else '작습니다'}. 증가·감소 방향을 맞힌 경우는 {test['direction']}%였습니다.")
+    s = sub(s, "BOND_TO", ko(fc["bond_to"]))
     s = sub(s, "const DRILL = null;", "const DRILL = " + open(os.path.join(DATA, "sigungu_map.json"), encoding="utf-8").read().strip() + ";")
     s = sub(s, "const MAP = null;", "const MAP = " + open(os.path.join(DATA, "korea_map.json"), encoding="utf-8").read().strip() + ";")
     s = sub(s, "const LATEST = '2026-10';", f"const LATEST = '{latest}';")
     s = sub(s, "let y = +(p.ref_year || 2026), m = +(p.ref_month || 10);", f"let y = +(p.ref_year || {ly}), m = +(p.ref_month || {lm});")
     s = sub(s, "if (ref > LATEST) { ref = LATEST; y = 2026; m = 10; }", f"if (ref > LATEST) {{ ref = LATEST; y = {ly}; m = {lm}; }}")
     s = sub(s, "const defaults = { ref_year: '2026', ref_month: '10',", f"const defaults = {{ ref_year: '{ly}', ref_month: '{lm}',")
-    s = sub(s, "계산 코드는 출처 패널의 \"수주→기성 시차 분석\"에서 볼 수 있습니다.", "계산 코드는 저장소의 scripts/lead_lag.py에 있습니다.")
 
     shim = """
 const RAW=__RAW__;
